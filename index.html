@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Checking Two Lists Against Each Other Properly</title><meta name="description" content="How to compare two versions of a list, spreadsheet column or export so real differences stand out from noise."><meta name="robots" content="index,follow"><style>body{font-family:Georgia,serif;max-width:720px;margin:48px auto;padding:0 22px;line-height:1.72;color:#222}h1{font-size:1.55rem;line-height:1.32;margin-bottom:.6rem}h2{font-size:1.02rem;margin-top:2rem;color:#333}.lede{color:#444}.foot{margin-top:2.6rem;color:#666;font-size:.9rem;border-top:1px solid #ddd;padding-top:1rem}a{color:#14508a}</style></head><body><h1>Checking Two Lists Against Each Other Properly</h1>
+<p class="lede">Comparing two lists sounds trivial until the lists are four hundred lines and the differences
+are three. The whole problem is separating real changes from formatting noise.</p>
+
+<h2>Normalise before comparing</h2>
+<p>Trailing spaces, inconsistent casing, and line-ending differences will bury the real changes under
+hundreds of phantom ones. Normalise both sides first: trim whitespace, decide whether case matters for
+your purpose, and make sure both files use the same line endings. This step alone usually removes
+ninety percent of the reported differences.</p>
+
+<h2>Compare in the same order</h2>
+<p>If the two lists are sorted differently, every line looks changed. Sort both by the same key before
+comparing, or compare as sets rather than sequences if order genuinely does not matter. Deciding which
+one you want before running the comparison prevents misreading the output.</p>
+<p>A <a href="https://www.comparetwolists.cc">list comparison</a> that shows added, removed and changed
+lines separately is the useful shape of output. A tool that only reports "different" makes you do the
+diffing by eye.</p>
+
+<h2>Read the changed lines, not the count</h2>
+<p>Line counts lie. One inserted line can shift every subsequent line and produce a diff that looks
+catastrophic and contains one real change. Open the changed sections and read them. The number is a
+navigation aid, not a finding.</p>
+
+<h2>Keep the diff</h2>
+<p>Save the comparison output next to both versions. When someone asks six months later why a record
+changed, the diff answers it in seconds and the re-derivation takes an hour. This is the cheapest form
+of audit trail available.</p>
+
+<h2>The case where this matters most</h2>
+<p>Any list that drives a downstream process: a blocklist, a routing table, a set of allowed values.
+Comparing a new version before it goes live catches the accidental deletion that would otherwise
+surface as a mysterious production failure. This is a five-minute check that saves an hour of
+debugging.</p>
+
+<h2>Word lists are the same problem</h2>
+<p>Comparing candidate answers for a <a href="https://www.5letterwordfinder.cc">five-letter word
+puzzle</a> is the same operation at small scale: what differs between two candidates is exactly the
+letter your next guess should test. The mechanics are identical; only the size changes.</p>
+
+<p class="foot">Notes to self. No tracking, no affiliate links.</p>
+</body></html>
